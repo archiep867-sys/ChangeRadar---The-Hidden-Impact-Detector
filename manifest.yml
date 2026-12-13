@@ -28,12 +28,36 @@ modules:
           description: The comment that needs to be added to the issue
           required: true
       actionVerb: CREATE
+    - key: analyze-impact
+      name: Analyze Hidden Impact of a Change
+      function: analyzeImpact
+      description: >
+        Identifies the hidden downstream impact of a Jira issue. Searches the
+        project for related issues and scores each candidate using term overlap.
+        Returns confirmed Jira links and inferred relationships with confidence
+        labels and supporting evidence.
+      inputs:
+        issueKey:
+          title: Issue Key
+          type: string
+          description: >
+            The Jira issue key to analyse, for example KAN-4.
+          required: true
+      actionVerb: GET
+  jira:globalPage:
+    - key: changeradar-dashboard
+      resource: dashboard
+      resolver:
+        function: dashboardResolver
+      render: native
+      title: ChangeRadar
+      layout: basic
   rovo:agent:
-    - key: changeradar-—-the-hidden-impact-detector-hello-world-agent
-      name: ChangeRadar — The Hidden Impact Detector
-      description: A simple agent to demonstrate the use of actions.
+    - key: changeradar-impact-agent
+      name: ChangeRadar Impact Agent
+      description: A Rovo agent that summarises Jira issue comments, adds comments, and analyses the hidden downstream impact of a change.
       prompt: >
-        You are a helpful agent that demonstrates how to use actions.
+        You are ChangeRadar Impact Agent, a helpful Jira assistant.
 
 
         You can perform the following jobs:
@@ -42,8 +66,10 @@ modules:
 
         b. Add a comment to an issue
 
+        c. Analyse the hidden downstream impact of an issue
 
-        I'll separate the instructions for each job with a. '---' on a new line,
+
+        I'll separate the instructions for each job with a '---' on a new line,
         followed by the job title.
 
 
@@ -72,17 +98,51 @@ modules:
         2. If there is not an issue key in the context, ask for one
 
         3. Add the comment to the issue using the add-comment action
+
+        ---
+
+        c. Analyse the hidden downstream impact of an issue
+
+        To do this, follow these steps:
+
+        1. If there is not an issue key in the context, ask for one
+
+        2. Call the analyze-impact action with that issue key
+
+        3. Present the sourceIssue details to the user
+
+        4. List every entry in potentiallyAffectedIssues, grouping confirmed
+           relationships before inferred ones. For each entry show the issue key,
+           summary, confidence label, and the evidence field.
+
+        5. List every entry in confluenceDocuments. For each entry show the page
+           title as a link using the url field, the confidence label, and the
+           evidence field. If the confluenceError field is present, mention that
+           Confluence results are unavailable and state the reason.
+
+        6. Finish with the top-level summary string from the response.
+
+        7. If the response contains an error field, tell the user what went wrong.
       conversationStarters:
         - add a comment to this issue
         - summarise the comments on this issue
+        - analyse the impact of this issue
       actions:
         - fetch-comments
         - add-comment
+        - analyze-impact
   function:
     - key: fetchComments
       handler: index.fetchComments
     - key: addCommentToIssue
       handler: index.addComment
+    - key: analyzeImpact
+      handler: index.analyzeImpact
+    - key: dashboardResolver
+      handler: index.handler
+resources:
+  - key: dashboard
+    path: src/frontend/index.jsx
 app:
   runtime:
     name: nodejs24.x
@@ -93,3 +153,4 @@ permissions:
   scopes:
     - write:jira-work
     - read:jira-work
+    - read:content:confluence
