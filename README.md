@@ -1,153 +1,109 @@
-ChangeRadar — The Hidden Impact Detector
+# ChangeRadar — The Hidden Impact Detector
 
-Know what a change will break before it breaks.
+Know what a change could break before it breaks.
 
-ChangeRadar helps teams understand the impact of a Jira change before it creates problems elsewhere.
+ChangeRadar is a Jira app that helps teams understand the impact of a change before they ship it. A small update to one issue can affect other tasks, dependencies and documentation. ChangeRadar brings those connections into one place so teams can spot risks earlier and make better decisions.
 
-A Jira issue rarely exists on its own. It can be linked to other issues, share dependencies with ongoing work, or relate to documentation in Confluence. ChangeRadar brings this context together so teams can see what might be affected before moving forward.
+## What ChangeRadar does
 
-Features
+- Impact Analysis: Analyse a Jira issue and identify related work that may be affected.
+- Affected Issues: View Jira issues connected to the selected change.
+- Dependency Graph: Explore relationships and dependencies between issues.
+- Risk Overview: See potential risks identified during analysis.
+- Confluence Context: Identify relevant Confluence documentation connected to the work.
+- Analysis History: Revisit previous impact assessments.
+- Settings: Manage available analysis preferences.
+- Jira Dashboard: Access the features through a dedicated ChangeRadar page inside Jira.
 
-Impact Analysis: Enter a Jira issue key to find related work.
+## How it works
 
-Dependency Graph: Visualise confirmed and inferred relationships between Jira issues.
+1. Open ChangeRadar from the Apps section in Jira.
+2. Enter a Jira issue key, such as `KAN-6`.
+3. Select Analyse Impact.
+4. ChangeRadar retrieves relevant Jira and Confluence context.
+5. Review the affected issues, dependencies, potential risks and related documentation.
+6. Use the results to understand what may need attention before making the change.
 
-Confluence Search: Find documentation related to the issue using matching terminology.
+## Built with
 
-Impact Evidence: See why an issue or document was identified as potentially affected.
+- Atlassian Forge
+- Jira REST API
+- Confluence REST API
+- Forge KVS for persistent history and settings
+- React
+- JavaScript
+- Atlassian UI Kit
+- Atlassian Rovo
 
-Analysis History: Save previous analyses and compare changes in affected issues and documents.
+## App structure
 
-Custom Settings: Choose how many Jira issues to scan and whether to include Confluence search.
+- Jira global page: ChangeRadar dashboard.
+- Forge backend functions: Handle issue analysis and Jira operations.
+- Resolver functions: Connect the frontend to backend operations.
+- Rovo agent and actions: Support AI-assisted impact analysis and related operations.
+- Forge KVS: Stores analysis history and user settings.
 
-Rovo Agent: Use ChangeRadar actions through an Atlassian Rovo agent to analyse issues, retrieve comments and add comments.
+## Permissions
 
-How it works
+ChangeRadar requests these Atlassian permissions:
 
-Open ChangeRadar from Jira Apps.
+- `read:jira-work` — Read Jira issues and related work.
+- `write:jira-work` — Support Jira comment operations.
+- `read:content:confluence` — Read relevant Confluence content for impact analysis.
 
-Enter an issue key, such as KAN-6.
+## Installation
 
-ChangeRadar retrieves the issue details from Jira.
+ChangeRadar is built on Atlassian Forge.
 
-It searches the same Jira project for related issues.
+Use the installation links below to install the development app:
 
-It checks existing Jira issue links to identify confirmed dependencies.
+- Jira installation: https://developer.atlassian.com/console/install/b28f4b1c-d78f-48be-8da3-2f300aea66a3?signature=AYABeF%2FcX4N3%2BYRKMeeSCkqAFEoAAAADAAdhd3Mta21zAEthcm46YXdzOmttcyUzQTA5NTg3ODM1MjQzOmtleS83MDVlZDY3MC1mNTdjLTQxYjUtOWY5Yi1lM2YyZGNjMTQ2ZTcAuAECAQB4CxqLTo9l4lqXuFjNim1xJM%2Bp%2F3TVP9xHS2BrU5DRRucB337cKxFRax3w2GJflUU3IwAAAH4wfAYJKoZIhvcNAQcGoG8wbQIBADBoBgkqhkiG9w0BBwEwHgYJYIZIAWUDBAEuMBEEDE1QzpZzlu%2BZiawB7wIBEIA7RdzUyP5APddVj7tOv72VwWyB7c12diJPPQ6X8AuL6S7qZBeN3wR1AME40SmyD0eVbm%2FlDkDyGk3SalkAB2F3cy1rbXMAS2Fybjphd3M6a21zOmV1LXdlc3QtMTo3MDk1ODc4MzUyNDM6a2V5LzQ2MzBjZTZiLTAwYzMtNGRlMi04NzdiLTYyN2UyMDYwZTVjYwC4AQICAHi9bVMAkme4qVQX1fQHo6ePw3H40A7cGfz7yrmSfBWMXgHVNWBuT7EU2eSCKvT6OVPrAAAAfjB8BgkqhkiG9w0BBwagbzBtAgEAMGgGCSqGSIb3DQEHATAeBglghkgBZQMEAS4wEQQMOCwMSHsHaBs%2BNFhxAgEQgDuk7I88jrIvCFdGSSzyE6KtEPskQ89G04BFmLqMAMwNi5CD2CnkfDTTp5KO8JqfqYVwkD053CzjHn6JkgAHYXdzLWttcwBLYXJuOmF3czprbXM6dXMtZWFzdC0xOjcwOTU4NzgzNTIzNDM6a2V5LzZjMTIwYmEwLTRjZDUtNDk4NS1iODJlLTQwYTA0OTUyY2M1NwC4AQICAHi9bVMAkme4qVQX1fQHo6ePw3H40A7cGfz7yrmSfBWMXgHVNWBuT7EU2eSCKvT6OVPrAAAAfjB8BgkqhkiG9w0BBwagbzBtAgEAMGgGCSqGSIb3DQEHATAeBglghkgBZQMEAS4wEQQMOCwMSHsHaBs%2BNFhxAgEQgDuk7I88jrIvCFdGSSzyE6KtEPskQ89G04BFmLqMAMwNi5CD2CnkfDTTp5KO8JqfqYVwkD053CzjHn6JkgAHYXdzLWttcwBLYXJuOmF3czprbXM6dXMtZWFzdC0xOjcwOTU4NzgzNTIzNDM6a2V5LzZjMTIwYmEwLTRjZDUtNDk4NS1iODJlLTQwYTA0OTUyY2M1Nw%3D%3D&product=jira
+- Confluence installation: Use the Confluence installation link provided in the project submission.
 
-It compares issue summaries and descriptions using token overlap and Jaccard similarity to identify inferred relationships.
+After installation, open Jira and select ChangeRadar from the Apps menu.
 
-It searches Confluence for pages containing related terminology.
+## Run locally
 
-Results are displayed with relationship types, confidence levels and supporting evidence.
+Clone the repository:
 
-Confirmed relationships come from existing Jira issue links.
+    git clone https://github.com/archiep867-sys/ChangeRadar---The-Hidden-Impact-Detector.git
 
-Inferred relationships are detected through text similarity. They are suggestions, not automatically confirmed dependencies.
+Move into the project:
 
-Built with
+    cd ChangeRadar---The-Hidden-Impact-Detector
 
-Atlassian Forge
+Install dependencies:
 
-React
+    npm install
 
-Forge UI Kit
+Log in to Forge:
 
-JavaScript
+    forge login
 
-Forge Resolver
+Deploy to your development environment:
 
-Jira REST API
+    forge deploy
 
-Confluence REST API
+Install the app:
 
-Forge KVS for persistent history and settings
+    forge install
 
-Atlassian Rovo
+Start the development tunnel:
 
-Forge modules
+    forge tunnel
 
-The app includes:
-
-Jira global page — ChangeRadar dashboard.
-
-Forge functions — Jira issue analysis and comment operations.
-
-Rovo agent — ChangeRadar Impact Agent.
-
-Rovo actions — Fetch comments, add comments and analyse impact.
-
-Resolver functions — Connect the dashboard to backend operations.
-
-Permissions
-
-The app requests the following Atlassian scopes:
-
-Scope
-
-Purpose
-
-read:jira-work
-
-Read Jira issues and related work.
-
-write:jira-work
-
-Support Jira comment operations.
-
-read:content:confluence
-
-Read Confluence content.
-
-search:confluence
-
-Search for related Confluence pages.
-
-storage:app
-
-Store analysis history and settings.
-
-Installation and access
-
-Jira development site:
-https://changeradar-dev.atlassian.net
-
-Open ChangeRadar:
-https://changeradar-dev.atlassian.net/jira/apps/b28f4b1c-d78f-48be-8da3-2f300aea66a3/0e6a2218-5478-4109-8185-a08c3a70beab
-
-For installation on another Atlassian site, use the Forge installation link supplied for the app.
-
-How to test
-
-Open the Jira site and launch ChangeRadar from Apps.
-
-Navigate to Impact Analysis.
-
-Enter an existing Jira issue key, for example KAN-6.
-
-Click Analyse Impact.
-
-Review the affected issues, confirmed dependencies and potential risks.
-
-Open Dependency Graph to explore the relationships.
-
-Review related Confluence pages.
-
-Open History to view saved analyses and compare previous results.
-
-Open Settings to change the Jira scan limit or enable/disable Confluence search.
-
-Try the ChangeRadar Impact Agent through Rovo.
-
-The results depend on the Jira issues, issue links, permissions and Confluence content available to the user.
-
-Project links
+## Repository
 
 GitHub: https://github.com/archiep867-sys/ChangeRadar---The-Hidden-Impact-Detector
 
-Jira: https://changeradar-dev.atlassian.net
+## Current status
 
-Built for
+ChangeRadar includes a Jira dashboard with impact analysis, dependency navigation, history and settings. It is designed to make the connections between changes and related work easier to understand.
 
-Codegeist 2026 — Build with context. Ship with confidence.
+## What's next
 
-ChangeRadar is built to help teams see beyond the immediate change and make better-informed decisions about the work connected to it.
+- Improve dependency detection and visualisation.
+- Make risk assessments more detailed.
+- Expand the explanations behind affected-item results.
+- Improve recommendations based on detected impact.
+- Extend the use of Atlassian context across connected projects.
