@@ -7,3 +7,6 @@ node_modules/
 
 .forge/
 *.phase2-backup
+
+.forge/
+*.phase2-backup
