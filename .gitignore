@@ -4,3 +4,6 @@ node_modules/
 !.env.example
 .DS_Store
 .atlassian/
+
+.forge/
+*.phase2-backup
